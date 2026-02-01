@@ -1,0 +1,26 @@
+ // Collection Detail Page (optional)
+ 
+import { getCollectionByHandle } from "@/lib/shopify";
+import ProductCard from "@/components/product/ProductCard";
+
+export default async function CollectionDetailPage({ params }: any) {
+  const collection = await getCollectionByHandle(params.handle);
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-6">
+        {collection.title}
+      </h1>
+
+      <div className="grid grid-cols-3 gap-6">
+        {collection.products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
